@@ -1,6 +1,6 @@
 {
   "_id": {
-    "$oid": "6b33628668bc372a1a01a850"
+    "$oid": "6b3364107f64e754f40b84f6"
   },
   "visit_id": 4,
   "customer": "Rahul Gupta",
@@ -49,6 +49,6 @@
   "model": "openai/gpt-oss-120b",
   "model_error": null,
   "created_at": {
-    "$date": "2026-12-29T07:34:30.232Z"
+    "$date": "2026-12-29T07:41:04.440Z"
   }
 }

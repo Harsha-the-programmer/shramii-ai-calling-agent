@@ -31,8 +31,8 @@ def detail_agent(state, phone, llm):
 
         postgres.save_details(visit["visit_id"], details.problem, details.landmark)
         result = {"details": details.model_dump()}
-        if details.intent in ("cancel", "unclear"):
-            return result
+        if details.intent == "cancel" or (details.intent == "unclear" and not details.is_vague):
+            return result          # there is no time to talk about
         return {**result, **agree_slot(state, details, phone, llm)}
     except ModelError as error:
         mongo.log_decision(visit, "detail_agent", "model failed", str(error))

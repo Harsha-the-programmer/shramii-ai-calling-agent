@@ -69,6 +69,14 @@ def test_customer_moves_to_a_free_slot(visits):
     assert {v["visit_id"]: v["slot"] for v in postgres.get_tomorrow_visits()}[1] == "2-4"
 
 
+def test_vague_time_is_asked_about_even_if_intent_is_unclear(visits):
+    """Found with a real reply: "Dopahar ke baad kabhi bhi aa jao shayad"."""
+    llm = FakeLLM([details(intent="unclear", is_vague=True, part_of_day="afternoon", language="hinglish")])
+    state = run_call(visits[1], Phone(["1", "Dopahar ke baad kabhi bhi aa jao shayad", "1"]), llm)
+    assert state["chosen_slot"] == "2-4"
+    assert state["decision"]["status"] == "confirmed"
+
+
 def test_unrelated_question_does_not_reach_the_model():
     llm = FakeLLM([])
     assert find_answer("Who won the cricket match?", llm)[0] is None

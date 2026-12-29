@@ -30,7 +30,7 @@ def decide(state):
                         reason="Customer cancelled, so the slot is free")
     if state.get("slot_problem"):
         return human(state["slot_problem"])
-    if intent == "unclear" and not details.get("customer_question"):
+    if intent == "unclear" and not details.get("customer_question") and not state.get("chosen_slot"):
         return human("Customer's reply could not be understood")
 
     # From here the visit goes ahead. An open question still goes to a human.

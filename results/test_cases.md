@@ -1,6 +1,6 @@
 # Results of the 8 test cases
 
-Written by `scripts/run_test_cases.py` on 29 December 2026, 13:06. Real model: `openai/gpt-oss-120b`. Runs passed: 9 of 9.
+Written by `scripts/run_test_cases.py` on 29 December 2026, 13:10. Real model: `openai/gpt-oss-120b`. Runs passed: 9 of 9.
 
 Case 4 has two runs: the customer stays unclear (4a), or gives a clear answer (4b).
 
@@ -144,7 +144,7 @@ SYSTEM    Your visit is booked for tomorrow between 2-4.
 - **Sent to a human:** no
 - **Slot before and after:** 9-11 → 2-4
 - **Model calls:** 1
-- **Extracted (null and false values left out):** `{'intent': 'reschedule', 'preferred_slot': '11-1', 'language': 'english'}`
+- **Extracted (null and false values left out):** `{'intent': 'reschedule', 'preferred_slot': '11-1', 'part_of_day': 'morning', 'language': 'english'}`
 - PASS: said the slot is full
 - PASS: offered the nearest free slot first
 - PASS: moved to a free slot

@@ -1,0 +1,132 @@
+Reset done: the original mock data is back.
+
+--- Visit 1: Asha Verma, fridge, 9-11 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 1
+  SYSTEM:   Thank you. Your visit tomorrow between 9-11 is confirmed.
+  SYSTEM:   Please tell me the problem with the appliance, a landmark near your address, and the time slot you prefer: 9-11, 11-1, 2-4 or 4-6.
+  CUSTOMER: The fridge is not cooling. I live near City Mall. The same time is fine.
+  SYSTEM:   Thank you. See you tomorrow between 9-11.
+  DECISION: confirmed - Customer confirmed the 9-11 visit
+
+--- Visit 2: Imran Khan, washing machine, 9-11 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 1
+  SYSTEM:   Thank you. Your visit tomorrow between 9-11 is confirmed.
+  SYSTEM:   Please tell me the problem with the appliance, a landmark near your address, and the time slot you prefer: 9-11, 11-1, 2-4 or 4-6.
+  CUSTOMER: वॉशिंग मशीन पानी नहीं निकाल रही है। पास में हनुमान मंदिर है। सुबह 9 बजे ठीक है।
+  SYSTEM:   Thank you. See you tomorrow between 9-11.
+  DECISION: confirmed - Customer confirmed the 9-11 visit
+
+--- Visit 3: Priya Nair, air conditioner, 9-11 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 2
+  SYSTEM:   Okay, I will cancel your visit for tomorrow.
+  SYSTEM:   Your visit is cancelled. Thank you for telling us.
+  DECISION: cancelled - Customer cancelled, so the slot is free
+
+--- Visit 4: Rahul Gupta, microwave, 11-1 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 3
+  SYSTEM:   Sure, let us find another time.
+  SYSTEM:   Please tell me the problem with the appliance, a landmark near your address, and the time slot you prefer: 9-11, 11-1, 2-4 or 4-6.
+  CUSTOMER: Kal 4 baje aana, microwave garam nahi kar raha. SBI bank ke paas.
+  SYSTEM:   Your visit is booked for tomorrow between 4-6.
+  DECISION: confirmed - Customer chose 4-6, which is free
+
+--- Visit 5: Meena Iyer, fridge, 11-1 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: (no answer)
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: (no answer)
+  DECISION: needs_human - No answer after 2 tries, so the slot is held and no technician is sent yet
+
+--- Visit 6: Karan Singh, geyser, 11-1 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 1
+  SYSTEM:   Thank you. Your visit tomorrow between 11-1 is confirmed.
+  SYSTEM:   Please tell me the problem with the appliance, a landmark near your address, and the time slot you prefer: 9-11, 11-1, 2-4 or 4-6.
+  CUSTOMER: The geyser water is not hot. Near the post office. Can I pay by UPI?
+  SYSTEM:   Yes, you can pay the technician by UPI.
+  SYSTEM:   Thank you. See you tomorrow between 11-1.
+  DECISION: confirmed - Customer confirmed the 11-1 visit
+
+--- Visit 7: Fatima Sheikh, washing machine, 2-4 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 2
+  SYSTEM:   Okay, I will cancel your visit for tomorrow.
+  SYSTEM:   Your visit is cancelled. Thank you for telling us.
+  DECISION: cancelled - Customer cancelled, so the slot is free
+
+--- Visit 8: Deepak Joshi, fridge, 2-4 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 7
+  SYSTEM:   Sorry, that is not a valid choice. Let me repeat the menu.
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 1
+  SYSTEM:   Thank you. Your visit tomorrow between 2-4 is confirmed.
+  SYSTEM:   Please tell me the problem with the appliance, a landmark near your address, and the time slot you prefer: 9-11, 11-1, 2-4 or 4-6.
+  CUSTOMER: Fridge se paani leak ho raha hai, water tank ke paas, 2 se 4 theek hai.
+  SYSTEM:   Thank you. See you tomorrow between 2-4.
+  DECISION: confirmed - Customer confirmed the 2-4 visit
+
+--- Visit 9: Lakshmi Rao, air conditioner, 4-6 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 1
+  SYSTEM:   Thank you. Your visit tomorrow between 4-6 is confirmed.
+  SYSTEM:   Please tell me the problem with the appliance, a landmark near your address, and the time slot you prefer: 9-11, 11-1, 2-4 or 4-6.
+  CUSTOMER: AC se jalne ki smell aa rahi hai!
+  SYSTEM:   This may be dangerous. Only if it is safe, switch off and unplug the appliance. Keep away from it. If you see smoke or fire, call emergency services on 112. I am passing this to our team right now.
+  DECISION: needs_human - Possible danger reported, so a human must act now
+
+--- Visit 10: Vikram Patel, microwave, 4-6 ---
+  SYSTEM:   Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  CUSTOMER: 3
+  SYSTEM:   Sure, let us find another time.
+  SYSTEM:   Please tell me the problem with the appliance, a landmark near your address, and the time slot you prefer: 9-11, 11-1, 2-4 or 4-6.
+  CUSTOMER: Microwave plate is not turning. Near the bus stand. Can you come between 9 and 11?
+  SYSTEM:   Your visit is booked for tomorrow between 9-11.
+  DECISION: confirmed - Customer chose 9-11, which is free
+
+Filling freed slots from the waiting list
+
+customer       result              reason                                               
+-------------  ------------------  -----------------------------------------------------
+Neha Kulkarni  still waiting       No freed place matches their preference (9-11)       
+Arjun Das      needs_confirmation  Assigned, needs confirmation: Ravi was freed at 11-1 
+Sunita Yadav   needs_confirmation  Assigned, needs confirmation: Ravi was freed at 2-4  
+Thomas Mathew  needs_confirmation  Assigned, needs confirmation: Joseph was freed at 4-6
+
+Tomorrow's schedule by technician
+
+technician  slot  customer       appliance        status              reason                                                                    
+----------  ----  -------------  ---------------  ------------------  --------------------------------------------------------------------------
+Joseph      9-11  Vikram Patel   microwave        confirmed           Customer chose 9-11, which is free                                        
+Joseph      11-1  Karan Singh    geyser           confirmed           Customer confirmed the 11-1 visit                                         
+Joseph      4-6   Thomas Mathew  geyser           needs_confirmation  Assigned, needs confirmation: Joseph was freed at 4-6                     
+Ravi        9-11  Asha Verma     fridge           confirmed           Customer confirmed the 9-11 visit                                         
+Ravi        11-1  Arjun Das      washing machine  needs_confirmation  Assigned, needs confirmation: Ravi was freed at 11-1                      
+Ravi        2-4   Sunita Yadav   air conditioner  needs_confirmation  Assigned, needs confirmation: Ravi was freed at 2-4                       
+Ravi        4-6   Lakshmi Rao    air conditioner  needs_human         Possible danger reported, so a human must act now                         
+Salma       9-11  Imran Khan     washing machine  confirmed           Customer confirmed the 9-11 visit                                         
+Salma       11-1  Meena Iyer     fridge           needs_human         No answer after 2 tries, so the slot is held and no technician is sent yet
+Salma       2-4   Deepak Joshi   fridge           confirmed           Customer confirmed the 2-4 visit                                          
+Salma       4-6   Rahul Gupta    microwave        confirmed           Customer chose 4-6, which is free                                         
+
+Waiting list
+
+customer       appliance        preferred_slot  status  
+-------------  ---------------  --------------  --------
+Neha Kulkarni  fridge           9-11            waiting 
+Arjun Das      washing machine  any             assigned
+Sunita Yadav   air conditioner  2-4             assigned
+Thomas Mathew  geyser           any             assigned
+
+Cases sent to a human
+
+visit_id  customer     priority  do_not_phone  reason                                                                    
+--------  -----------  --------  ------------  --------------------------------------------------------------------------
+9         Lakshmi Rao  urgent    False         Possible danger reported, so a human must act now                         
+5         Meena Iyer   normal    False         No answer after 2 tries, so the slot is held and no technician is sent yet
+
+Model: openai/gpt-oss-120b. Model calls in this run: 7

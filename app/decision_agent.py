@@ -71,7 +71,7 @@ def decision_agent(state, phone):
     ):
         phone.say("A member of our team will arrange this with you.")
 
-    postgres.set_visit_status(visit["visit_id"], decision.status)
+    postgres.save_decision(visit["visit_id"], decision.status, decision.reason)
     mongo.log_decision(visit, "decision_agent", decision.status, decision.reason)
     return {"decision": decision.model_dump()}
 

@@ -77,6 +77,13 @@ def set_visit_status(visit_id, status):
         conn.execute("UPDATE visits SET status = %s WHERE id = %s", [status, visit_id])
 
 
+def save_decision(visit_id, status, reason):
+    """Save the final status, and show the reason in the schedule if the visit has a place."""
+    with connect() as conn:
+        conn.execute("UPDATE visits SET status = %s WHERE id = %s", [status, visit_id])
+        conn.execute("UPDATE schedule SET reason = %s WHERE visit_id = %s AND active", [reason, visit_id])
+
+
 def save_details(visit_id, problem, landmark):
     """Save new details. A null value does not erase what we already know."""
     with connect() as conn:

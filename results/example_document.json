@@ -1,0 +1,54 @@
+{
+  "_id": {
+    "$oid": "6b33628668bc372a1a01a850"
+  },
+  "visit_id": 4,
+  "customer": "Rahul Gupta",
+  "messages": [
+    {
+      "speaker": "system",
+      "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "speaker": "customer",
+      "text": "3"
+    },
+    {
+      "speaker": "system",
+      "text": "Sure, let us find another time."
+    },
+    {
+      "speaker": "system",
+      "text": "Please tell me the problem with the appliance, a landmark near your address, and the time slot you prefer: 9-11, 11-1, 2-4 or 4-6."
+    },
+    {
+      "speaker": "customer",
+      "text": "Kal 4 baje aana, microwave garam nahi kar raha. SBI bank ke paas."
+    },
+    {
+      "speaker": "system",
+      "text": "Your visit is booked for tomorrow between 4-6."
+    }
+  ],
+  "extracted": {
+    "intent": "reschedule",
+    "appliance": "microwave",
+    "problem": "not heating",
+    "landmark": "SBI bank ke paas",
+    "preferred_slot": "4-6",
+    "part_of_day": "afternoon",
+    "is_vague": false,
+    "is_urgent": false,
+    "do_not_call": false,
+    "customer_question": null,
+    "language": "hinglish"
+  },
+  "final_status": "confirmed",
+  "sent_to_human": false,
+  "reason": "Customer chose 4-6, which is free",
+  "model": "openai/gpt-oss-120b",
+  "model_error": null,
+  "created_at": {
+    "$date": "2026-12-29T07:34:30.232Z"
+  }
+}

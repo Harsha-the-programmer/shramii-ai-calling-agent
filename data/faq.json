@@ -1,0 +1,14 @@
+[
+  {"id": "visit-charge", "text": "What is the visit charge? The technician visit charge is ₹299. It is paid for every visit."},
+  {"id": "ac-service", "text": "What is the price of AC cleaning service? Routine AC cleaning costs ₹599 for one unit."},
+  {"id": "installation", "text": "What is the price of installing a washing machine? Washing machine installation costs ₹449."},
+  {"id": "late-cancel", "text": "Is there a cancellation fee? Cancelling is free until 8 pm on the day before the visit. After that the fee is ₹99."},
+  {"id": "payment", "text": "How can I pay? You can pay the technician by UPI, card or cash after the visit."},
+  {"id": "hours", "text": "What are your working hours? Technicians work from 9 am to 6 pm, Monday to Saturday. We are closed on Sunday."},
+  {"id": "appliances", "text": "Which appliances do you repair? We repair fridges, washing machines, air conditioners, microwaves and geysers. We do not repair televisions or phones."},
+  {"id": "warranty", "text": "Is there a warranty on the repair? Our repair work has a 90-day warranty."},
+  {"id": "prepare", "text": "How should I prepare for the visit? Clear the space around the appliance and make sure an adult is at home."},
+  {"id": "identity", "text": "How do I know the technician is genuine? Every technician carries a company photo identity card. You can ask to see it."},
+  {"id": "duration", "text": "How long does a visit take? Most visits take 45 to 90 minutes."},
+  {"id": "invoice", "text": "Will I get a bill? A digital invoice is sent by SMS after you pay."}
+]

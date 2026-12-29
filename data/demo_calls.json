@@ -1,0 +1,12 @@
+{
+  "1":  ["1", "The fridge is not cooling. I live near City Mall. The same time is fine."],
+  "2":  ["1", "वॉशिंग मशीन पानी नहीं निकाल रही है। पास में हनुमान मंदिर है। सुबह 9 बजे ठीक है।"],
+  "3":  ["2"],
+  "4":  ["3", "Kal 4 baje aana, microwave garam nahi kar raha. SBI bank ke paas."],
+  "5":  [null, null],
+  "6":  ["1", "The geyser water is not hot. Near the post office. Can I pay by UPI?"],
+  "7":  ["2"],
+  "8":  ["7", "1", "Fridge se paani leak ho raha hai, water tank ke paas, 2 se 4 theek hai."],
+  "9":  ["1", "AC se jalne ki smell aa rahi hai!"],
+  "10": ["3", "Microwave plate is not turning. Near the bus stand. Can you come between 9 and 11?"]
+}

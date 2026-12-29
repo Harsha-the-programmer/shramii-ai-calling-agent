@@ -192,3 +192,25 @@ def assign_waiting_customer(waiting, place, reason):
             return None
         conn.execute("UPDATE waiting_list SET status = 'assigned' WHERE id = %s", [waiting["waiting_id"]])
         return visit_id
+
+
+# ---------- For the web page ----------
+
+def get_visit_overview():
+    """All of tomorrow's visits, including the ones that lost their slot."""
+    query = """
+        SELECT v.id AS visit_id, c.name AS customer, v.appliance, v.status, c.do_not_call, s.label AS slot
+        FROM visits v
+        JOIN customers c      ON c.id = v.customer_id
+        LEFT JOIN schedule sc ON sc.visit_id = v.id AND sc.active
+        LEFT JOIN slots s     ON s.id = sc.slot_id
+        WHERE v.visit_date = CURRENT_DATE + 1
+        ORDER BY v.id
+    """
+    with connect() as conn:
+        return conn.execute(query).fetchall()
+
+
+def get_technician_names():
+    with connect() as conn:
+        return [row["name"] for row in conn.execute("SELECT name FROM technicians ORDER BY name")]

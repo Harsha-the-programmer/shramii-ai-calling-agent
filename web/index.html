@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Repair visit agent</title>
+<style>
+  :root { --ink:#1c2733; --soft:#5d6b7a; --line:#dde3ea; --blue:#0b63b5; --green:#176b3a; --amber:#8a5200; --red:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui, sans-serif; color:var(--ink); background:#f3f6f9; }
+  header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 20px; background:#fff; border-bottom:1px solid var(--line); }
+  h1 { font-size:20px; margin:0 auto 0 0; }
+  h1 small { display:block; font-size:13px; font-weight:400; color:var(--soft); }
+  h2 { font-size:16px; margin:0 0 10px; }
+  main { display:grid; grid-template-columns:minmax(260px,300px) minmax(340px,1fr) minmax(320px,400px); gap:14px; padding:14px 20px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
+  .wide { grid-column:1 / -1; overflow-x:auto; }
+  .two { grid-column:1 / -1; display:grid; grid-template-columns:3fr 2fr; gap:14px; }
+  button { font:inherit; font-size:15px; padding:7px 13px; border:1px solid #b9c4cf; border-radius:7px; background:#fff; color:var(--ink); cursor:pointer; }
+  button:hover:not(:disabled) { background:#eef4fa; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.main { background:var(--blue); border-color:var(--blue); color:#fff; }
+  button.main:hover:not(:disabled) { background:#094f91; }
+  :focus-visible { outline:3px solid #7db4ea; outline-offset:1px; }
+  .visit { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 6px; border-top:1px solid var(--line); }
+  .visit.current { background:#e8f1fb; }
+  .visit small { display:block; color:var(--soft); }
+  .status { font-size:13px; font-weight:600; color:var(--soft); }
+  .confirmed { color:var(--green); } .needs_human, .urgent { color:var(--red); } .needs_confirmation { color:var(--amber); }
+  #chat { height:600px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:10px; background:#f3f6f9; border-radius:8px; }
+  .bubble { max-width:84%; padding:8px 12px; border-radius:12px; background:#fff; border:1px solid var(--line); }
+  .bubble.customer { align-self:flex-end; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .bubble b { display:block; font-size:12px; opacity:.8; }
+  form, .keys { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  input[type=text] { flex:1; min-width:160px; font:inherit; padding:8px 10px; border:1px solid #b9c4cf; border-radius:7px; }
+  .step { border-left:3px solid var(--blue); padding:2px 0 2px 10px; margin-bottom:10px; }
+  .step b { display:block; } .step span { color:var(--soft); font-size:14px; }
+  pre { margin:6px 0 0; padding:9px; background:#f3f6f9; border-radius:6px; font-size:13px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  #decision { padding:10px 12px; border-radius:8px; background:#e9f5ed; border:1px solid #b5dbc2; }
+  #decision.human { background:#fdecea; border-color:#f2bdb8; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:8px; border:1px solid var(--line); }
+  #schedule { table-layout:fixed; min-width:760px; }
+  th { background:#f3f6f9; }
+  td small { display:block; color:var(--soft); }
+  .empty { color:var(--soft); }
+  #fillResult:not(:empty) { margin:14px 20px 0; padding:10px 14px; background:#e8f1fb; border:1px solid #b5d0ec; border-radius:8px; }
+  #notice { color:var(--red); min-height:1.4em; margin:6px 0 0; }
+  @media (max-width:1050px) { #visits { max-height:250px; overflow-y:auto; } #chat { height:380px; } main { grid-template-columns:1fr; } .two { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Repair visit agent <small>Simulated calls with mock data</small></h1>
+  <button id="callAll">Call all 10 with prepared replies</button>
+  <button id="fill">Fill freed slots from waiting list</button>
+  <button id="reset">Reset data</button>
+</header>
+<div id="fillResult" role="status"></div>
+
+<main>
+  <section><h2>Tomorrow's visits</h2><div id="visits"></div></section>
+
+  <section>
+    <h2 id="callTitle">Phone call</h2>
+    <div id="chat" aria-live="polite"></div>
+    <div class="keys">
+      <button data-key="1">1 Confirm</button><button data-key="2">2 Cancel</button>
+      <button data-key="3">3 Reschedule</button><button data-key="7">7 Wrong key</button>
+      <button data-key="">No answer</button><button id="hangUp">Hang up</button>
+    </div>
+    <form id="replyForm">
+      <input type="text" id="reply" aria-label="Customer's reply" placeholder="Or type what the customer says" autocomplete="off">
+      <button class="main">Send</button>
+    </form>
+    <p id="notice" role="alert"></p>
+  </section>
+
+  <section><h2>What the agents did</h2><div id="steps"></div><div id="decisionBox"></div></section>
+
+  <section class="wide"><h2>Tomorrow's schedule by technician</h2><table id="schedule"></table></section>
+
+  <div class="two">
+    <section><h2>Cases sent to a human</h2><table id="human"></table></section>
+    <section><h2>Waiting list</h2><table id="waiting"></table></section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const STATUS = { booked:"Booked", confirmed:"Confirmed", cancelled:"Cancelled", needs_human:"Needs a human",
+                 needs_confirmation:"Assigned, needs confirmation", waiting:"Waiting", assigned:"Assigned" };
+const AGENTS = { calling_agent:"Calling agent", detail_agent:"Detail agent (AI model)", faq:"FAQ answer (RAG)", decision_agent:"Decision agent (rules)" };
+let shown = "", wasBusy = false;
+
+// textContent is used everywhere, so a customer's text can never run as code.
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+async function api(path, body) {
+  const options = body === undefined ? {} :
+    { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) };
+  const response = await fetch("/api/" + path, options);
+  const data = await response.json().catch(() => ({ detail:"Server error. Check the terminal." }));
+  if (!response.ok) throw new Error(data.detail);
+  return data;
+}
+
+async function act(path, body = {}) {
+  $("notice").textContent = "";
+  $("fillResult").replaceChildren();
+  try {
+    const result = await api(path, body);
+    await refreshCall();
+    await refreshData();
+    return result;
+  }
+  catch (error) { $("notice").textContent = error.message; }
+}
+
+function table(id, heads, rows, emptyText) {
+  const head = el("tr");
+  heads.forEach(h => head.append(el("th", h)));
+  const body = rows.map(cells => { const tr = el("tr"); tr.append(...cells); return tr; });
+  if (!rows.length) { const td = el("td", emptyText, "empty"); td.colSpan = heads.length; const tr = el("tr"); tr.append(td); body.push(tr); }
+  $(id).replaceChildren(head, ...body);
+}
+
+let currentVisit = null, busy = false;
+async function refreshData() {
+  const data = await api("data");
+  $("visits").replaceChildren(...data.visits.map(v => {
+    const row = el("div", null, "visit" + (currentVisit === v.visit_id ? " current" : ""));
+    const info = el("div", `${v.visit_id}. ${v.customer}`);
+    info.append(el("small", `${v.appliance}, ${v.slot || "no slot"}${v.do_not_call ? ", do not call" : ""}`));
+    info.append(el("span", STATUS[v.status], "status " + v.status));
+    const button = el("button", "Call");
+    button.setAttribute("aria-label", "Call " + v.customer);
+    button.disabled = busy || !v.slot;
+    button.onclick = () => act("call", { visit_id:v.visit_id });
+    row.append(info, button);
+    return row;
+  }));
+  table("schedule", ["Technician", ...data.slots], data.technicians.map(name => [
+    el("th", name),
+    ...data.slots.map(slot => {
+      const booking = data.schedule.find(s => s.technician === name && s.slot === slot);
+      if (!booking) return el("td", "Free", "empty");
+      const td = el("td", booking.customer);
+      td.append(el("small", booking.appliance), el("span", STATUS[booking.status], "status " + booking.status), el("small", booking.reason));
+      return td;
+    }),
+  ]));
+  table("human", ["Visit", "Customer", "Priority", "Reason"], data.human_cases.map(c => [
+    el("td", c.visit_id), el("td", c.customer),
+    el("td", c.priority + (c.do_not_phone ? ", do not phone" : ""), c.priority), el("td", c.reason),
+  ]), "No cases yet");
+  table("waiting", ["Customer", "Appliance", "Wants", "Status"], data.waiting_list.map(w => [
+    el("td", w.customer), el("td", w.appliance), el("td", w.preferred_slot), el("td", STATUS[w.status]),
+  ]), "Empty");
+}
+
+function drawCall(call) {
+  const messages = call.messages || [];
+  $("callTitle").textContent = call.visit ? `Phone call: ${call.visit.customer}, ${call.visit.appliance}, ${call.visit.slot}` : "Phone call";
+  $("chat").replaceChildren(...messages.map(m => {
+    const bubble = el("div", null, "bubble " + m.speaker);
+    bubble.append(el("b", m.speaker === "system" ? "System" : "Customer"), document.createTextNode(m.text ?? "(no answer)"));
+    return bubble;
+  }));
+  if (!call.visit) $("chat").append(el("p", "Choose a visit and press Call. You play the customer.", "empty"));
+  if (call.busy && !call.is_waiting) $("chat").append(el("p", "Thinking…", "empty"));
+  $("chat").scrollTop = $("chat").scrollHeight;
+
+  $("steps").replaceChildren(...(call.steps || []).map(s => {
+    const step = el("div", null, "step");
+    step.append(el("b", AGENTS[s.agent] || s.agent), document.createTextNode((STATUS[s.decision] || s.decision).replaceAll("_", " ") + " "), el("span", s.reason));
+    if (s.agent === "detail_agent" && s.data) step.append(el("pre", JSON.stringify(s.data, null, 2)));
+    return step;
+  }));
+  if (!(call.steps || []).length) $("steps").append(el("p", "Steps appear here during a call.", "empty"));
+
+  $("decisionBox").replaceChildren();
+  if (call.decision) {
+    const box = el("div", null, call.decision.needs_human ? "human" : "");
+    box.id = "decision";
+    box.append(el("b", "Final: " + STATUS[call.decision.status]), el("div", call.decision.reason),
+               el("div", call.decision.needs_human ? "Sent to the human queue." : "No human needed."),
+               el("small", `Model: ${call.model}, calls: ${call.model_calls}`));
+    $("decisionBox").append(box);
+  }
+}
+
+async function refreshCall() {
+  const call = await api("call");
+  busy = call.busy;
+  const version = JSON.stringify(call);
+  if (version !== shown) {
+    const changedVisit = currentVisit !== (call.visit?.visit_id ?? null);
+    currentVisit = call.visit?.visit_id ?? null;
+    drawCall(call);
+    if (call.error) $("notice").textContent = call.error;
+    if (!shown || changedVisit || busy !== wasBusy) await refreshData();
+    shown = version;
+    wasBusy = busy;
+    if (call.is_waiting) $("reply").focus();
+  }
+  document.querySelectorAll("[data-key], #replyForm button, #reply").forEach(b => b.disabled = !call.is_waiting);
+  $("hangUp").disabled = !call.is_waiting;
+  ["callAll", "fill", "reset"].forEach(id => $(id).disabled = busy);
+}
+
+document.querySelectorAll("[data-key]").forEach(b => b.onclick = () => act("reply", { text:b.dataset.key }));
+$("replyForm").onsubmit = event => {
+  event.preventDefault();
+  const text = $("reply").value.trim();
+  if (text) { $("reply").value = ""; act("reply", { text }); }
+};
+$("hangUp").onclick = () => act("hang-up");
+$("callAll").onclick = () => act("call-all");
+$("fill").onclick = async () => {
+  const result = await act("fill");
+  if (!result) return;
+  const lines = result.freed_places
+    ? result.results.map(r => `${r.customer}: ${r.reason}`)
+    : ["There is no freed slot to fill. A slot is freed when a customer cancels or moves to another time."];
+  $("fillResult").replaceChildren(...lines.map(line => el("div", line)));
+};
+$("reset").onclick = () => act("reset");
+
+async function loop() {
+  try { await refreshCall(); } catch { $("notice").textContent = "Cannot reach the program. Is it still running?"; }
+  setTimeout(loop, 500);
+}
+loop();
+</script>
+</body>
+</html>

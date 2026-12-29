@@ -3,6 +3,7 @@ import argparse
 import json
 
 import psycopg
+import uvicorn
 from bson import json_util
 from langchain_core.tracers.langchain import wait_for_all_tracers
 from pymongo.errors import PyMongoError
@@ -90,6 +91,13 @@ def document(args):
     print(json_util.dumps(saved, indent=2, ensure_ascii=False))
 
 
+def web(args):
+    """Open the demo web page. Only this computer can reach it. Stop it with Ctrl+C."""
+    from app.web import app
+    print("Open http://127.0.0.1:8000 in your browser. Press Ctrl+C here to stop.")
+    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")
+
+
 def find_visit(visit_id):
     for visit in postgres.get_tomorrow_visits():
         if visit["visit_id"] == visit_id:
@@ -99,7 +107,7 @@ def find_visit(visit_id):
 
 COMMANDS = {
     "reset": reset, "demo": demo, "schedule": schedule, "human-cases": human_cases,
-    "call": call, "fail-demo": fail_demo, "document": document,
+    "call": call, "web": web, "fail-demo": fail_demo, "document": document,
 }
 
 if __name__ == "__main__":

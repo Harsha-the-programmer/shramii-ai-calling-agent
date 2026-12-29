@@ -220,7 +220,7 @@ python -m pytest -k same_time                # only the double-booking race test
 ├── scripts/              helper programs
 ├── tests/                automatic tests
 ├── results/              saved output from real runs
-├── submission/           flow diagram, integration design, fine-tuning samples
+├── submission/           flow diagram, integration design, test results, fine-tuning samples
 └── assets/               pictures for this README
 ```
 
@@ -346,7 +346,7 @@ A customer who did not answer keeps an active, held slot, so the waiting list ca
 | Flow diagram | [`submission/flow-diagram.png`](submission/flow-diagram.png) |
 | Integration design page | [`submission/integration.pdf`](submission/integration.pdf), and [only the diagram](submission/integration-diagram.png) |
 | 10 fine-tuning samples (JSONL) | [`submission/finetune_samples.jsonl`](submission/finetune_samples.jsonl), a copy of the file in `data/`. Each line turns a customer reply in English, Hindi or Hinglish into the JSON format |
-| Results for the 8 test cases | [`results/test_cases.md`](results/test_cases.md), with the full conversation, final status, reason and PASS or FAIL for each |
+| Results for the 8 test cases | [`submission/test_cases.md`](submission/test_cases.md), a copy of the file in `results/`. It has the full conversation, final status, reason and PASS or FAIL for each |
 
 ---
 

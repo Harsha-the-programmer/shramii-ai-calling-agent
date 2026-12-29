@@ -220,6 +220,7 @@ python -m pytest -k same_time                # only the double-booking race test
 ├── scripts/              helper programs
 ├── tests/                automatic tests
 ├── results/              saved output from real runs
+├── submission/           flow diagram and integration design
 └── assets/               pictures for this README
 ```
 
@@ -338,7 +339,7 @@ A customer who did not answer keeps an active, held slot, so the waiting list ca
 - Waiting-list customers are marked "needs confirmation". The system does not call them automatically.
 - MongoDB has no password and PostgreSQL has a simple one. Both accept connections only from your own computer.
 
-The flow diagram and the integration design page are sent separately with the submission.
+The [flow diagram](submission/flow-diagram.png) and the [integration design page](submission/integration.pdf) are in the [`submission/`](submission) folder.
 
 ---
 

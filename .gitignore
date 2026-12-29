@@ -1,0 +1,20 @@
+# Private assignment files
+shramii-claude-code-prompt.md
+assignment.pdf
+Shramii - AI-ML Interns Assignment*.pdf
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Private review notes
+study/
+
+# Downloaded model and package cache
+models/
+.uv-cache/

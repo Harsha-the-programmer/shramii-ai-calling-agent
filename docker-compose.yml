@@ -1,0 +1,38 @@
+# Both databases listen on 127.0.0.1 only, so other computers cannot reach them.
+# The password is for this local mock data only. It is not a real secret.
+name: shramii-voice-agent
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    # Indian time, so that "tomorrow" in SQL means tomorrow in India.
+    command: postgres -c timezone=Asia/Kolkata
+    environment:
+      POSTGRES_USER: repair
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: repair
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "repair"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping: 1}).ok"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  postgres_data:
+  mongo_data:

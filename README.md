@@ -346,8 +346,6 @@ The flow diagram and the integration design page are sent separately with the su
 
 **Built by [Harsha Kamishetty](https://github.com/Harsha-the-programmer)** for the Shramii AI/ML internship assignment.
 
-<sub>I used AI coding tools (Claude Code) to help build this project.</sub>
-
 <img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=110&color=0:050816,35:101B3A,70:063B68,100:00D4FF" width="100%" alt=""/>
 
 </div>

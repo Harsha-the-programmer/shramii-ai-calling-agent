@@ -14,7 +14,7 @@
 
 **An internship assignment for Shramii: a small AI agent system for a home appliance repair service.**
 
-[Overview](#01--overview) · [Agent flow](#02--agent-flow) · [Setup](#03--setup) · [Run it](#04--run-it) · [Test cases](#05--test-cases) · [Scripts](#06--scripts-folder) · [Tests](#07--tests-folder) · [Every file](#08--project-files) · [Databases](#09--databases) · [AI and safety](#10--ai-faq-and-safety)
+[Overview](#01--overview) · [Agent flow](#02--agent_flow) · [Setup](#03--setup) · [Run it](#04--run_it) · [Test cases](#05--test_cases) · [Scripts](#06--scripts_folder) · [Tests](#07--tests_folder) · [Every file](#08--project_files) · [Databases](#09--databases) · [AI and safety](#10--ai_faq_and_safety)
 
 </div>
 

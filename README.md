@@ -220,7 +220,7 @@ python -m pytest -k same_time                # only the double-booking race test
 ├── scripts/              helper programs
 ├── tests/                automatic tests
 ├── results/              saved output from real runs
-├── submission/           flow diagram, integration design, test results, fine-tuning samples
+├── submission/           flow diagram, integration design, test results, traces, fine-tuning samples
 └── assets/               pictures for this README
 ```
 
@@ -323,8 +323,8 @@ A customer who did not answer keeps an active, held slot, so the waiting list ca
 
 ## `11 / LANGSMITH_TRACES`
 
-- ✅ Successful trace: _link to be added_
-- ❌ Failed trace: _link to be added_
+- ✅ **[Successful trace](https://aws.smith.langchain.com/public/b30fa5c4-2e11-4101-9bdc-801453620b5a/r):** a customer asks "Can I pay by UPI?" and gets an answer from the FAQ
+- ❌ **[Failed trace](https://aws.smith.langchain.com/public/07671863-d5dc-43e1-b035-b599a93822ef/r):** the model call fails and the case goes to a human
 
 **The failure was triggered on purpose** with `python main.py fail-demo`, which uses a model name that does not exist. The model step is marked as an error. The whole run still ends normally, because the program catches the error and sends the case to a human.
 
@@ -346,6 +346,7 @@ A customer who did not answer keeps an active, held slot, so the waiting list ca
 | Flow diagram | [`submission/flow-diagram.png`](submission/flow-diagram.png) |
 | Integration design page | [`submission/integration.pdf`](submission/integration.pdf), and [only the diagram](submission/integration-diagram.png) |
 | 10 fine-tuning samples (JSONL) | [`submission/finetune_samples.jsonl`](submission/finetune_samples.jsonl), a copy of the file in `data/`. Each line turns a customer reply in English, Hindi or Hinglish into the JSON format |
+| Two LangSmith traces | [`submission/langsmith_traces.md`](submission/langsmith_traces.md) |
 | Results for the 8 test cases | [`submission/test_cases.md`](submission/test_cases.md), a copy of the file in `results/`. It has the full conversation, final status, reason and PASS or FAIL for each |
 
 ---
